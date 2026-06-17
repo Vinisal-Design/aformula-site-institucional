@@ -1,0 +1,19 @@
+@use "@/styles/tokens" as t;
+
+.head {
+  display: grid;
+  gap: t.$space-3;
+  margin-bottom: t.$space-7;
+}
+.center {
+  justify-items: center;
+  text-align: center;
+  margin-inline: auto;
+  max-width: 760px;
+}
+.intro {
+  font-size: t.$fs-lead;
+  color: t.$text-muted;
+  max-width: 60ch;
+}
+.center .intro { margin-inline: auto; }

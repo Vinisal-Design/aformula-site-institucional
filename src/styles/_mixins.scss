@@ -1,0 +1,38 @@
+// ============================================================
+// MIXINS — media queries mobile-first + utilitários de layout
+// ============================================================
+@use "@/styles/tokens" as t;
+
+// Mobile-first: aplica a partir do breakpoint pra cima.
+@mixin from($bp) {
+  @if $bp == sm { @media (min-width: t.$bp-sm) { @content; } }
+  @else if $bp == md { @media (min-width: t.$bp-md) { @content; } }
+  @else if $bp == lg { @media (min-width: t.$bp-lg) { @content; } }
+  @else if $bp == xl { @media (min-width: t.$bp-xl) { @content; } }
+  @else { @media (min-width: $bp) { @content; } }
+}
+
+// Container centralizado com gutter responsivo.
+@mixin container {
+  width: 100%;
+  max-width: t.$container-max;
+  margin-inline: auto;
+  padding-inline: t.$gutter;
+}
+
+// Foco acessível consistente.
+@mixin focus-ring {
+  outline: 2px solid t.$focus;
+  outline-offset: 3px;
+  border-radius: t.$radius-sm;
+}
+
+// Reset de botão.
+@mixin btn-reset {
+  appearance: none;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}

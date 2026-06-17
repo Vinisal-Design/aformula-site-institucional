@@ -1,0 +1,23 @@
+@use "@/styles/tokens" as t;
+
+.wrap {
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: 70vh; display: grid; align-items: center;
+}
+.inner {
+  position: relative; z-index: 1;
+  display: grid; gap: t.$space-4; justify-items: center; text-align: center;
+}
+.icon {
+  display: grid; place-items: center;
+  width: 72px; height: 72px; border-radius: t.$radius-pill;
+  background: linear-gradient(140deg, var(--teal), var(--teal-deep));
+  color: var(--white);
+}
+.eyebrow {
+  font-size: t.$fs-overline; text-transform: uppercase; letter-spacing: 0.14em;
+  font-weight: t.$fw-heavy; color: t.$primary;
+}
+.title { font-size: clamp(2rem, 1.4rem + 3vw, 3.2rem); }
+.text { font-size: t.$fs-lead; color: t.$text-muted; max-width: 50ch; }
+.actions { display: flex; flex-wrap: wrap; gap: t.$space-3; justify-content: center; margin-top: t.$space-3; }

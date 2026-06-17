@@ -1,0 +1,53 @@
+@use "@/styles/tokens" as t;
+@use "@/styles/mixins" as m;
+
+.accordion { display: grid; }
+.item { border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.item:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+
+.trigger {
+  @include m.btn-reset;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: t.$space-4;
+  padding: t.$space-5 0;
+  text-align: left;
+}
+.num {
+  font-size: t.$fs-small;
+  font-weight: t.$fw-heavy;
+  color: var(--mint);
+  opacity: 0.8;
+}
+.title {
+  flex: 1;
+  font-size: t.$fs-h5;
+  font-weight: t.$fw-heavy;
+}
+.chevron {
+  display: grid; place-items: center;
+  width: 40px; height: 40px;
+  border-radius: t.$radius-pill;
+  border: 1px solid currentColor;
+  transition: transform t.$dur t.$ease;
+  flex-shrink: 0;
+}
+.open .chevron { transform: rotate(45deg); }
+
+.panel {
+  padding-bottom: t.$space-5;
+  max-width: 64ch;
+  p { font-size: t.$fs-body; }
+}
+
+.dark {
+  color: var(--white);
+  .panel p { color: rgba(255, 255, 255, 0.75); }
+}
+.light {
+  color: t.$text;
+  .item, .item:last-child { border-color: t.$border; }
+  .num { color: t.$primary; }
+  .panel p { color: t.$text-muted; }
+}

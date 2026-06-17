@@ -1,0 +1,76 @@
+@use "@/styles/tokens" as t;
+
+.frame {
+  position: relative;
+  width: 100%;
+  border-radius: t.$radius-lg;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  box-shadow: t.$shadow-md;
+}
+.teal {
+  background: linear-gradient(150deg, var(--teal) 0%, var(--teal-deep) 100%);
+  color: rgba(255, 255, 255, 0.9);
+}
+.deep {
+  background: linear-gradient(150deg, var(--teal-deep) 0%, var(--ink-900) 100%);
+  color: rgba(138, 255, 229, 0.7);
+}
+.light {
+  background: linear-gradient(150deg, var(--gray-100) 0%, var(--gray-200) 100%);
+  color: var(--teal);
+}
+.accent {
+  background: linear-gradient(150deg, var(--color-accent) 0%, var(--teal-deep) 130%);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.img {
+  object-fit: cover;
+  z-index: 0;
+}
+.molecule {
+  position: absolute;
+  width: 78%;
+  max-width: 360px;
+  opacity: 0.28;
+  z-index: 0;
+}
+.silhouette {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 116px;
+  height: 116px;
+  border-radius: t.$radius-pill;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.light .silhouette {
+  background: rgba(1, 135, 152, 0.08);
+  border-color: rgba(1, 135, 152, 0.18);
+}
+.sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, 0.35), transparent 55%);
+  mix-blend-mode: soft-light;
+}
+.caption {
+  position: absolute;
+  bottom: t.$space-3;
+  left: t.$space-3;
+  z-index: 2;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  padding: 0.3em 0.7em;
+  border-radius: t.$radius-pill;
+  background: rgba(0, 0, 0, 0.28);
+  color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+}

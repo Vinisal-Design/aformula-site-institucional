@@ -1,0 +1,25 @@
+@use "@/styles/tokens" as t;
+@use "@/styles/mixins" as m;
+
+.section {
+  position: relative;
+}
+.sm { padding-block: t.$space-7; }
+.md { padding-block: t.$space-8; }
+.lg {
+  padding-block: t.$space-8;
+  @include m.from(md) { padding-block: t.$space-9; }
+}
+
+.default { background: t.$bg; color: t.$text; }
+.surface { background: t.$surface; color: t.$text; }
+.dark {
+  background: t.$surface-dark;
+  color: t.$text-invert;
+  h1, h2, h3, h4, h5, h6 { color: t.$text-invert; }
+}
+.primary {
+  background: t.$primary;
+  color: t.$text-invert;
+  h1, h2, h3, h4, h5, h6 { color: t.$text-invert; }
+}

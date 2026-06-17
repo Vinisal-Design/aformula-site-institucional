@@ -1,0 +1,12 @@
+.molecule {
+  width: 100%;
+  height: auto;
+  animation: spin 60s linear infinite;
+  transform-origin: 50% 50%;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .molecule { animation: none; }
+}

@@ -1,0 +1,114 @@
+@use "@/styles/tokens" as t;
+@use "@/styles/mixins" as m;
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(180deg, #fff4ec, var(--white));
+}
+.heroInner {
+  position: relative; z-index: 1;
+  display: grid; gap: t.$space-7; align-items: center;
+  @include m.from(lg) { grid-template-columns: 1.05fr 0.95fr; gap: t.$space-8; }
+}
+.heroCopy { display: grid; gap: t.$space-4; justify-items: start; }
+.kicker {
+  display: inline-flex; align-items: center; gap: t.$space-2;
+  padding: 0.5em 1em; border-radius: t.$radius-pill;
+  background: rgba(239, 125, 59, 0.16); color: #b8501c;
+  font-size: t.$fs-small; font-weight: t.$fw-roman;
+  svg { color: t.$accent; }
+}
+.heroTitle {
+  font-size: clamp(2.6rem, 1.5rem + 5vw, 4.6rem);
+  line-height: 1.02; letter-spacing: -0.03em; max-width: 14ch;
+}
+.heroLead { font-size: t.$fs-lead; color: t.$text-muted; max-width: 48ch; }
+.heroCta { display: flex; flex-wrap: wrap; gap: t.$space-3; }
+.heroMedia { position: relative; @include m.from(lg) { max-width: 460px; margin-inline: auto; } }
+.heroPaw {
+  position: absolute; top: t.$space-4; left: -14px;
+  display: grid; place-items: center;
+  width: 56px; height: 56px; border-radius: t.$radius-pill;
+  background: var(--white); color: t.$accent; box-shadow: t.$shadow-md;
+}
+
+/* ---------- VALOR ---------- */
+.valueCard {
+  height: 100%;
+  padding: t.$space-6;
+  background: t.$bg; border: 1px solid t.$border; border-radius: t.$radius-lg;
+  text-align: center;
+  transition: transform t.$dur t.$ease, box-shadow t.$dur t.$ease;
+  &:hover { transform: translateY(-4px); box-shadow: t.$shadow-lg; }
+  h3 { font-size: t.$fs-h5; margin-bottom: t.$space-2; }
+  p { color: t.$text-muted; }
+}
+.valueIcon {
+  display: grid; place-items: center; margin: 0 auto t.$space-4;
+  width: 60px; height: 60px; border-radius: t.$radius-pill;
+  background: linear-gradient(140deg, var(--color-accent), #c85a1d);
+  color: var(--white);
+}
+
+/* ---------- LINHAS ---------- */
+.linesLayout {
+  display: grid; gap: t.$space-7;
+  @include m.from(lg) { grid-template-columns: 0.8fr 1.2fr; gap: t.$space-8; align-items: start; }
+}
+.linesAside { @include m.from(lg) { position: sticky; top: 100px; } }
+.lineCard {
+  height: 100%; display: flex; gap: t.$space-4;
+  padding: t.$space-5;
+  background: t.$bg; border: 1px solid t.$border; border-radius: t.$radius-md;
+  transition: transform t.$dur t.$ease, box-shadow t.$dur t.$ease;
+  &:hover { transform: translateY(-3px); box-shadow: t.$shadow-md; }
+  h3 { font-size: t.$fs-h6; margin-bottom: 4px; }
+  p { color: t.$text-muted; font-size: t.$fs-small; }
+}
+.lineIcon {
+  flex-shrink: 0; display: grid; place-items: center;
+  width: 48px; height: 48px; border-radius: t.$radius-md;
+  background: rgba(239, 125, 59, 0.14); color: t.$accent;
+}
+
+/* ---------- DIFERENCIAIS ---------- */
+.diffSection { position: relative; overflow: hidden; isolation: isolate; }
+.diffInner {
+  position: relative; z-index: 1;
+  display: grid; gap: t.$space-7; align-items: center;
+  @include m.from(lg) { grid-template-columns: 0.9fr 1.1fr; gap: t.$space-8; }
+}
+.diffMedia { @include m.from(lg) { max-width: 420px; } }
+.diffCopy { display: grid; gap: t.$space-5; }
+.diffList {
+  display: grid; gap: t.$space-4;
+  li {
+    display: flex; align-items: center; gap: t.$space-3;
+    font-size: t.$fs-lead; font-weight: t.$fw-roman;
+    color: rgba(255, 255, 255, 0.92);
+  }
+}
+.diffCheck {
+  flex-shrink: 0; display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: t.$radius-pill;
+  background: t.$accent; color: var(--white);
+}
+
+/* ---------- CTA ---------- */
+.ctaSection { padding-bottom: t.$space-9; }
+.ctaCard {
+  position: relative; overflow: hidden; isolation: isolate;
+  border-radius: t.$radius-xl;
+  padding: clamp(2rem, 1rem + 5vw, 4.5rem);
+  background: linear-gradient(150deg, #c85a1d, var(--teal-deep) 130%);
+  color: var(--white); text-align: center;
+}
+.ctaContent { position: relative; z-index: 1; display: grid; gap: t.$space-4; justify-items: center; }
+.ctaPaw {
+  display: grid; place-items: center;
+  width: 64px; height: 64px; border-radius: t.$radius-pill;
+  background: rgba(255, 255, 255, 0.16); color: var(--white);
+}
+.ctaTitle { font-size: clamp(1.9rem, 1.3rem + 3vw, 3rem); }
+.ctaText { color: rgba(255, 255, 255, 0.85); font-size: t.$fs-lead; max-width: 44ch; }

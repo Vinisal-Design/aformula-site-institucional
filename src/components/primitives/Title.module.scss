@@ -1,0 +1,15 @@
+@use "@/styles/tokens" as t;
+
+.title {
+  font-weight: t.$fw-heavy;
+  line-height: t.$lh-tight;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.display { font-size: t.$fs-h1; }
+.h1 { font-size: t.$fs-h1; }
+.h2 { font-size: t.$fs-h2; }
+.h3 { font-size: t.$fs-h3; }
+
+.start { text-align: left; }
+.center { text-align: center; margin-inline: auto; }

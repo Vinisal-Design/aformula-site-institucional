@@ -1,0 +1,85 @@
+// ============================================================
+// DESIGN TOKENS — A Fórmula (SoT de tokens via SCSS)
+// Cores/espaço/type vivem como CSS custom properties (runtime,
+// tematizável por [data-theme]). Aqui exportamos aliases SCSS
+// que apontam pra essas custom props + breakpoints (compile-time).
+// Uso: @use "@/styles/tokens" as t;  ->  color: t.$accent;
+// ============================================================
+
+// --- Cor: semânticos (themeable) ---
+$bg:              var(--color-bg);
+$surface:         var(--color-surface);
+$surface-2:       var(--color-surface-2);
+$surface-dark:    var(--color-surface-dark);
+$text:            var(--color-text);
+$text-muted:      var(--color-text-muted);
+$text-invert:     var(--color-text-invert);
+$primary:         var(--color-primary);
+$primary-deep:    var(--color-primary-deep);
+$accent:          var(--color-accent);
+$accent-contrast: var(--color-accent-contrast);
+$border:          var(--color-border);
+$focus:           var(--color-focus);
+
+// --- Espaçamento ---
+$space-1:  var(--space-1);
+$space-2:  var(--space-2);
+$space-3:  var(--space-3);
+$space-4:  var(--space-4);
+$space-5:  var(--space-5);
+$space-6:  var(--space-6);
+$space-7:  var(--space-7);
+$space-8:  var(--space-8);
+$space-9:  var(--space-9);
+$space-10: var(--space-10);
+
+// --- Radius / sombra ---
+$radius-sm:   var(--radius-sm);
+$radius-md:   var(--radius-md);
+$radius-lg:   var(--radius-lg);
+$radius-xl:   var(--radius-xl);
+$radius-pill: var(--radius-pill);
+$shadow-sm: var(--shadow-sm);
+$shadow-md: var(--shadow-md);
+$shadow-lg: var(--shadow-lg);
+
+// --- Tipografia ---
+$font-sans:  var(--font-sans);
+$font-serif: var(--font-serif);
+$fs-overline: var(--fs-overline);
+$fs-small:    var(--fs-small);
+$fs-body:     var(--fs-body);
+$fs-lead:     var(--fs-lead);
+$fs-h6: var(--fs-h6);
+$fs-h5: var(--fs-h5);
+$fs-h4: var(--fs-h4);
+$fs-h3: var(--fs-h3);
+$fs-h2: var(--fs-h2);
+$fs-h1: var(--fs-h1);
+$fw-book:    400;
+$fw-roman:   500;
+$fw-heavy:   900;
+$lh-tight:   1.08;
+$lh-snug:    1.25;
+$lh-normal:  1.6;
+$tracking-overline: 0.14em;
+
+// --- Layout ---
+$container-max: var(--container-max);
+$gutter:        var(--gutter);
+
+// --- Motion ---
+$ease:      var(--ease);
+$dur-fast:  var(--dur-fast);
+$dur:       var(--dur);
+
+// --- Z-index ---
+$z-header: 100;
+$z-overlay: 200;
+$z-modal: 300;
+
+// --- Breakpoints (compile-time — não podem ser custom props) ---
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;

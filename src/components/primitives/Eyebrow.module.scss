@@ -1,0 +1,10 @@
+@use "@/styles/tokens" as t;
+
+.eyebrow {
+  display: inline-block;
+  font-size: t.$fs-overline;
+  font-weight: t.$fw-heavy;
+  letter-spacing: t.$tracking-overline;
+  text-transform: uppercase;
+  color: t.$primary;
+}

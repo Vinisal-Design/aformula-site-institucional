@@ -1,0 +1,58 @@
+@use "@/styles/tokens" as t;
+@use "@/styles/mixins" as m;
+
+.footer {
+  background: t.$surface-dark;
+  color: t.$text-invert;
+  padding-block: t.$space-9 t.$space-6;
+}
+.top {
+  display: grid;
+  gap: t.$space-7;
+  grid-template-columns: 1fr;
+  @include m.from(lg) { grid-template-columns: 1fr 2fr; }
+}
+.brand {
+  color: t.$text-invert;
+  font-size: 1.6rem;
+}
+.tagline {
+  margin-top: t.$space-3;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 32ch;
+}
+.cols {
+  display: grid;
+  gap: t.$space-6;
+  grid-template-columns: repeat(2, 1fr);
+  @include m.from(md) { grid-template-columns: repeat(3, 1fr); }
+}
+.colTitle {
+  font-size: t.$fs-overline;
+  font-weight: t.$fw-heavy;
+  letter-spacing: t.$tracking-overline;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: t.$space-4;
+}
+.list { display: grid; gap: t.$space-3; }
+.link {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: t.$fs-small;
+  transition: color t.$dur-fast t.$ease;
+  &:hover { color: t.$text-invert; }
+}
+.bottom {
+  margin-top: t.$space-8;
+  padding-top: t.$space-5;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: t.$space-2;
+  font-size: t.$fs-small;
+  color: rgba(255, 255, 255, 0.6);
+  @include m.from(md) {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}

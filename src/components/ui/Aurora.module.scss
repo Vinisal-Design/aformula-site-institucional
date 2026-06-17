@@ -1,0 +1,60 @@
+@use "@/styles/tokens" as t;
+
+.aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.aurora span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+}
+.blob1 {
+  width: 46vw; height: 46vw;
+  top: -14vw; left: -8vw;
+  background: radial-gradient(circle at 30% 30%, var(--teal), transparent 70%);
+  animation: drift1 22s t.$ease infinite alternate;
+}
+.blob2 {
+  width: 38vw; height: 38vw;
+  top: -6vw; right: -10vw;
+  background: radial-gradient(circle at 50% 50%, var(--mint), transparent 70%);
+  opacity: 0.4;
+  animation: drift2 26s t.$ease infinite alternate;
+}
+.blob3 {
+  width: 30vw; height: 30vw;
+  bottom: -16vw; left: 30%;
+  background: radial-gradient(circle at 50% 50%, var(--color-accent), transparent 72%);
+  opacity: 0.28;
+  animation: drift3 30s t.$ease infinite alternate;
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.7), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(255,255,255,0.4), transparent 45%);
+  filter: none !important;
+  mix-blend-mode: soft-light;
+}
+
+.soft span { opacity: 0.3; filter: blur(90px); }
+.dark {
+  .blob1 { background: radial-gradient(circle at 30% 30%, var(--teal), transparent 70%); opacity: 0.5; }
+  .blob2 { background: radial-gradient(circle at 50% 50%, var(--teal-700), transparent 70%); }
+  .grain { mix-blend-mode: overlay; opacity: 0.15; }
+}
+
+@keyframes drift1 { to { transform: translate(8vw, 6vw) scale(1.12); } }
+@keyframes drift2 { to { transform: translate(-6vw, 8vw) scale(1.08); } }
+@keyframes drift3 { to { transform: translate(5vw, -5vw) scale(1.15); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora span { animation: none; }
+}

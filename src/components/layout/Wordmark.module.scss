@@ -1,0 +1,23 @@
+@use "@/styles/tokens" as t;
+
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  font-weight: t.$fw-heavy;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: currentColor;
+}
+.a { color: t.$accent; }
+.formula { color: currentColor; }
+.pet {
+  font-size: 0.7em;
+  font-weight: t.$fw-roman;
+  padding: 0.15em 0.5em;
+  border-radius: t.$radius-pill;
+  background: t.$accent;
+  color: t.$accent-contrast;
+  letter-spacing: 0.02em;
+}

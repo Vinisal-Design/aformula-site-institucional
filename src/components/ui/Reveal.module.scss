@@ -1,0 +1,20 @@
+@use "@/styles/tokens" as t;
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s t.$ease, transform 0.7s t.$ease;
+  will-change: opacity, transform;
+}
+.shown {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

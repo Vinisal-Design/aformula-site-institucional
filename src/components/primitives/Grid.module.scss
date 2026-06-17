@@ -1,0 +1,23 @@
+@use "@/styles/tokens" as t;
+@use "@/styles/mixins" as m;
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.sm { gap: t.$space-4; }
+.md { gap: t.$space-5; }
+.lg { gap: t.$space-6; }
+
+.cols1 { grid-template-columns: 1fr; }
+.cols2 {
+  @include m.from(md) { grid-template-columns: repeat(2, 1fr); }
+}
+.cols3 {
+  @include m.from(sm) { grid-template-columns: repeat(2, 1fr); }
+  @include m.from(lg) { grid-template-columns: repeat(3, 1fr); }
+}
+.cols4 {
+  @include m.from(sm) { grid-template-columns: repeat(2, 1fr); }
+  @include m.from(lg) { grid-template-columns: repeat(4, 1fr); }
+}

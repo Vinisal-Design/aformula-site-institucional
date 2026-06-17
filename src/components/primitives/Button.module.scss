@@ -1,0 +1,39 @@
+@use "@/styles/tokens" as t;
+@use "@/styles/mixins" as m;
+
+.btn {
+  @include m.btn-reset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: t.$space-2;
+  font-weight: t.$fw-roman;
+  text-align: center;
+  border-radius: t.$radius-pill;
+  transition: transform t.$dur-fast t.$ease, background-color t.$dur t.$ease,
+    color t.$dur t.$ease, border-color t.$dur t.$ease, box-shadow t.$dur t.$ease;
+
+  &:hover { transform: translateY(-1px); }
+  &:active { transform: translateY(0); }
+}
+
+.md { padding: 0.75rem 1.5rem; font-size: t.$fs-small; }
+.lg { padding: 1rem 2rem; font-size: t.$fs-body; }
+
+.primary {
+  background: t.$accent;
+  color: t.$accent-contrast;
+  box-shadow: t.$shadow-sm;
+  &:hover { box-shadow: t.$shadow-md; }
+}
+.secondary {
+  background: t.$primary;
+  color: t.$text-invert;
+  &:hover { background: t.$primary-deep; }
+}
+.ghost {
+  background: transparent;
+  color: t.$primary;
+  border: 1.5px solid t.$border;
+  &:hover { border-color: t.$primary; background: t.$surface; }
+}
